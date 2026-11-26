@@ -97,6 +97,23 @@ $approved_download = devenia_mcp_updater_verify_download( false, $private['packa
 $assert( is_string( $approved_download ) && hash_file( 'sha256', $approved_download ) === $private['sha256'], 'the approved private offer still verifies the package digest' );
 wp_delete_file( $approved_download );
 
+$avtale_quality = array(
+	'gateEvidence'    => 'wp-plugin-check-exit-zero-approved-private-avtale-v1',
+	'errorCount'      => 0,
+	'warningCount'    => 72,
+	'policyException' => array(
+		'status'                        => 'private-avtale-reviewed-findings',
+		'approvedWarningCount'          => 72,
+		'approvedUpdateHeaderErrorCount' => 0,
+	),
+);
+$avtale_slug = 'document-expiry-reminder';
+$assert( devenia_mcp_updater_is_exact_quality_exception( $avtale_slug, $avtale_quality, true ), 'private Avtale accepts its reviewed warnings' );
+$assert( ! devenia_mcp_updater_is_exact_quality_exception( $avtale_slug, $avtale_quality, false ), 'the new exception is refused on the public channel' );
+$assert( ! devenia_mcp_updater_is_exact_quality_exception( $private['slug'], $avtale_quality, true ), 'the new exception is limited to Avtale' );
+$assert( ! devenia_mcp_updater_is_exact_quality_exception( $avtale_slug, array_merge( $avtale_quality, array( 'warningCount' => 74 ) ), true ), 'the two extra warnings still block the offer' );
+$assert( ! devenia_mcp_updater_is_exact_quality_exception( $avtale_slug, array_merge( $avtale_quality, array( 'errorCount' => 1 ) ), true ), 'an unapproved error blocks the offer' );
+
 $private_descriptor = $approved_private['pluginCheck']['policyException'];
 foreach ( array(
 	'old gate'          => array( 'gateEvidence' => $private['pluginCheck']['gateEvidence'] ),
