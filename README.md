@@ -7,7 +7,7 @@ Keep Devenia-managed WordPress plugins current through a Devenia-controlled upda
 [![WordPress](https://img.shields.io/badge/WordPress-6.8%2B-blue.svg)](https://wordpress.org)
 [![PHP](https://img.shields.io/badge/PHP-7.4%2B-purple.svg)](https://php.net)
 
-**Tested up to:** 7.1
+**Tested up to:** 7.2
 
 **Stable tag:** 0.1.26
 
