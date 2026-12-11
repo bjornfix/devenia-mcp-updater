@@ -3,7 +3,7 @@
  * Plugin Name: Devenia MCP Updater
  * Plugin URI: https://devenia.com
  * Description: Verified updates for Devenia plugins through WordPress, with automatic updates controlled by the site owner.
- * Version: 0.1.25
+ * Version: 0.1.26
  * Author: basicus
  * Author URI: https://profiles.wordpress.org/basicus/
  * License: GPL-2.0+
@@ -22,7 +22,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 require_once __DIR__ . '/private-channel.php';
 
-define( 'DEVENIA_MCP_UPDATER_VERSION', '0.1.25' );
+define( 'DEVENIA_MCP_UPDATER_VERSION', '0.1.26' );
 define( 'DEVENIA_MCP_UPDATER_MANIFEST_URL', 'https://downloads.devenia.com/devenia-mcp-manifest.json' );
 define( 'DEVENIA_MCP_UPDATER_TRANSIENT', 'devenia_mcp_updater_manifest_v2' );
 if ( ! defined( 'DEVENIA_MCP_UPDATER_MANIFEST_PUBLIC_KEY' ) ) {
@@ -247,13 +247,14 @@ function devenia_mcp_updater_is_exact_quality_exception( string $slug, array $pl
 	}
 
 	if ( 'wp-plugin-check-exit-zero-approved-private-avtale-v1' === ( $plugin_check['gateEvidence'] ?? null ) ) {
+		// The signed release gate has already matched every approved finding to this ZIP.
 		$warnings = $plugin_check['warningCount'] ?? null;
 		$errors   = $plugin_check['errorCount'] ?? null;
 		return $private
 			&& 'document-expiry-reminder' === $slug
 			&& 3 === count( $exception )
 			&& 'private-avtale-reviewed-findings' === ( $exception['status'] ?? null )
-			&& is_int( $warnings ) && $warnings > 0 && $warnings <= 72
+			&& is_int( $warnings ) && $warnings > 0
 			&& $warnings === ( $exception['approvedWarningCount'] ?? null )
 			&& in_array( $errors, array( 0, 1 ), true )
 			&& $errors === ( $exception['approvedUpdateHeaderErrorCount'] ?? null );

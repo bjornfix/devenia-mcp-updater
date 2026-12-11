@@ -109,6 +109,10 @@ $avtale_quality = array(
 );
 $avtale_slug = 'document-expiry-reminder';
 $assert( devenia_mcp_updater_is_exact_quality_exception( $avtale_slug, $avtale_quality, true ), 'private Avtale accepts its reviewed warnings' );
+$additional_reviewed_warning = $avtale_quality;
+++ $additional_reviewed_warning['warningCount'];
+++ $additional_reviewed_warning['policyException']['approvedWarningCount'];
+$assert( devenia_mcp_updater_is_exact_quality_exception( $avtale_slug, $additional_reviewed_warning, true ), 'private Avtale accepts a fully approved warning count from the signed receipt' );
 $assert( ! devenia_mcp_updater_is_exact_quality_exception( $avtale_slug, $avtale_quality, false ), 'the new exception is refused on the public channel' );
 $assert( ! devenia_mcp_updater_is_exact_quality_exception( $private['slug'], $avtale_quality, true ), 'the new exception is limited to Avtale' );
 $assert( ! devenia_mcp_updater_is_exact_quality_exception( $avtale_slug, array_merge( $avtale_quality, array( 'warningCount' => 74 ) ), true ), 'the two extra warnings still block the offer' );
